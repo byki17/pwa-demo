@@ -6,6 +6,12 @@
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+  // Kein Zoomen wie in einer echten App (iOS ignoriert user-scalable=no teilweise).
+  const nichtZoomen = (e) => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((t) => document.addEventListener(t, nichtZoomen, { passive: false }));
+  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  // Doppeltipp-Zoom verhindert touch-action im CSS, ohne schnelles Tippen (Herz) zu blockieren.
+
   // Kleiner Schlüssel-Speicher (IndexedDB), damit das Passwort nur einmal nötig ist.
   const db = () => new Promise((ok, fail) => {
     const r = indexedDB.open('pwa-demo', 1);
