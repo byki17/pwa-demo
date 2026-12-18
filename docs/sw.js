@@ -1,6 +1,6 @@
 // Offline-Cache: liefert sofort aus dem Cache und holt im Hintergrund Updates.
 // Ist der Server nicht erreichbar (oder weg), bleibt einfach der Cache.
-const VERSION = 'mxt4wjbw';
+const VERSION = 'mxt51g49';
 const CACHE = `pwa-demo-${VERSION}`;
 const DATEIEN = [
   './',
